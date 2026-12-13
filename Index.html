@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Feliz Cumple, Maite!!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Gadugi', 'Quicksand', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a237e 0%, #283593 45%, #3f51b5 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='24' font-size='24'>❤</text></svg>") 16 16, auto;
+  }
+
+  #particulas {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  #particulas .punto {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    animation: flotarPunto linear infinite;
+  }
+  @keyframes flotarPunto {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(179, 229, 252, 0.18), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .deco-lateral {
+    position: fixed; top: 0;
+    width: min(12vw, 110px); height: 100vh;
+    pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  .deco-lateral.izq { left: 0; }
+  .deco-lateral.der { right: 0; }
+  .deco-lateral span {
+    position: absolute; opacity: 0.35;
+    animation: flotarDeco 6s ease-in-out infinite;
+    color: #90caf9;
+  }
+  .deco-lateral span.rosa { color: #f8a5c2; }
+  @keyframes flotarDeco {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(8deg); }
+  }
+  @media (max-width: 900px) { .deco-lateral { display: none; } }
+
+  #sobre-container {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    padding: 20px;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .mensaje-magico {
+    font-family: 'Baloo 2', sans-serif;
+    color: #e3f2fd;
+    font-size: min(5vw, 26px);
+    font-weight: 700;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow: 0 2px 14px rgba(179, 229, 252, 0.6);
+    animation: aparecerSuave 1.5s ease forwards;
+  }
+  @keyframes aparecerSuave {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sobre {
+    width: min(70vw, 380px); height: min(50vw, 270px);
+    background: linear-gradient(180deg, #f5ecd9, #e8dcc0);
+    border-radius: 12px; position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    animation: flotar 3s ease-in-out infinite;
+    overflow: hidden;
+  }
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .sobre::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -70%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+    animation: brilloSobre 3.5s ease-in-out infinite;
+  }
+  @keyframes brilloSobre {
+    0% { left: -70%; }
+    60%, 100% { left: 130%; }
+  }
+
+  .solapa {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 55%;
+    background: linear-gradient(180deg, #efe4cc, #d9c9a3);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-radius: 12px 12px 0 0; z-index: 2;
+  }
+  .sello {
+    position: absolute; top: 45%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: min(9vw, 48px); z-index: 3;
+    color: #283593;
+    animation: latir 1.5s ease-in-out infinite;
+  }
+  @keyframes latir {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.15); }
+  }
+  .texto-toca {
+    margin-top: 30px; font-size: min(4.5vw, 20px);
+    color: #e3f2fd; font-style: italic;
+    font-family: 'Quicksand', 'Gadugi', sans-serif;
+    text-align: center;
+    animation: parpadeo 2s ease-in-out infinite;
+  }
+  @keyframes parpadeo {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  #escena {
+    display: none;
+    width: min(96vw, 1100px);
+    height: 92vh;
+    position: relative;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  #carta-wrapper {
+    width: min(92vw, 750px);
+    max-height: 92vh;
+    flex-shrink: 1;
+    position: relative;
+  }
+
+  .banner {
+    position: relative; width: 100%;
+    height: min(22vw, 160px);
+    border-radius: 18px 18px 0 0;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .banner img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+
+  #carta {
+    width: 100%;
+    max-height: calc(92vh - min(22vw, 160px));
+    overflow-y: auto;
+    background: #fdfaf3;
+    border-radius: 0 0 20px 20px;
+    padding: min(5vw, 40px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: aparecer 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    position: relative;
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: scale(0.85) translateY(40px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  #carta h1 {
+    font-family: 'Baloo 2', 'Gadugi', sans-serif;
+    color: #283593; text-align: center;
+    font-size: min(9vw, 46px); font-weight: 800;
+    line-height: 1.15; margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  #carta .subtitulo {
+    text-align: center; color: #3f51b5;
+    font-style: italic; margin-bottom: 25px;
+    font-size: min(3.8vw, 18px);
+  }
+  #carta p {
+    font-size: min(4.2vw, 19px); line-height: 1.8;
+    color: #2c3550; margin-bottom: 18px; text-align: justify;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px; margin: 25px 0;
+  }
+  .foto-album {
+    position: relative;
+    padding: 8px 8px 22px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(40, 53, 147, 0.22);
+    transform: rotate(-1.5deg);
+    transition: transform 0.3s;
+  }
+  .foto-album:nth-child(2) { transform: rotate(1.2deg); }
+  .foto-album:nth-child(3) { transform: rotate(-0.8deg); }
+  .foto-album img {
+    width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 2px; display: block;
+  }
+  .foto-album::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    width: 55%; height: 16px;
+    background: rgba(144, 202, 249, 0.65);
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+  .foto-album:nth-child(2)::before {
+    background: rgba(248, 165, 194, 0.65);
+    transform: translateX(-50%) rotate(3deg);
+  }
+  .foto-album:nth-child(3)::before {
+    background: rgba(179, 229, 252, 0.7);
+    transform: translateX(-50%) rotate(-2deg);
+  }
+
+  .firma {
+    text-align: right; font-style: italic;
+    color: #283593; margin-top: 25px;
+    font-size: min(4vw, 18px);
+  }
+
+  .btn-amor {
+    display: block;
+    margin: 30px auto 10px;
+    padding: 14px 26px;
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+    color: #283593;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: min(4.5vw, 18px);
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(244, 143, 177, 0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: latirBoton 4s ease-in-out infinite;
+  }
+  .btn-amor:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px rgba(244, 143, 177, 0.5);
+  }
+  @keyframes latirBoton {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  .mensaje-secreto {
+    display: none;
+    margin-top: 18px;
+    padding: 18px;
+    background: linear-gradient(135deg, #e8eaf6, #c5cae9);
+    border-radius: 14px;
+    text-align: center;
+    font-style: italic;
+    color: #283593;
+    font-size: min(4vw, 17px);
+    line-height: 1.6;
+    animation: aparecer 0.6s ease;
+    box-shadow: 0 6px 18px rgba(40, 53, 147, 0.2);
+  }
+  .mensaje-secreto.visible { display: block; }
+
+  .sticker {
+    position: absolute;
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+  }
+  .sticker img { width: 100%; display: block; }
+
+  .sticker.ado-izq {
+    top: min(22vw, 160px);
+    left: -45px;
+    width: min(16vw, 115px);
+    transform-origin: top center;
+    animation: balanceoSuave 7s ease-in-out infinite;
+  }
+  .sticker.ado-der {
+    top: min(22vw, 160px);
+    right: -45px;
+    width: min(16vw, 115px);
+    transform-origin: top center;
+    animation: balanceoSuave 7s ease-in-out infinite;
+    animation-delay: -3.5s;
+  }
+  @keyframes balanceoSuave {
+    0%   { transform: rotate(-4deg); }
+    50%  { transform: rotate(4deg); }
+    100% { transform: rotate(-4deg); }
+  }
+
+  .sticker.lazo {
+    top: min(22vw, 160px);
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    width: min(14vw, 95px);
+  }
+
+  .sticker.estrellitas {
+    bottom: 20px;
+    right: -30px;
+    width: min(12vw, 80px);
+    transform: rotate(6deg);
+  }
+
+  .sticker.flores {
+    bottom: 0px;
+    left: -30px;
+    width: min(15vw, 100px);
+    transform: rotate(-12deg);
+  }
+
+  .ado-mini {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    width: 48px;
+    z-index: 50;
+    opacity: 0.35;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity 0.3s, transform 0.3s;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+  }
+  .ado-mini:hover, .ado-mini:active {
+    opacity: 1;
+    transform: scale(1.15) rotate(8deg);
+  }
+  .ado-mensaje {
+    position: fixed;
+    bottom: 70px;
+    right: 14px;
+    max-width: 220px;
+    background: #fdfaf3;
+    color: #283593;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-style: italic;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    z-index: 51;
+    display: none;
+    animation: aparecer 0.4s ease;
+    border: 2px solid #9fa8da;
+  }
+  .ado-mensaje.visible { display: block; }
+
+  .estrella-mini {
+    position: fixed;
+    bottom: 14px;
+    left: 14px;
+    width: 48px;
+    z-index: 50;
+    opacity: 0.35;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity 0.3s, transform 0.3s;
+    filter: drop-shadow(0 0 8px rgba(255, 235, 150, 0.6));
+    animation: parpadeoEstrella 3s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    line-height: 1;
+    color: #ffeb99;
+  }
+  .estrella-mini:hover, .estrella-mini:active {
+    opacity: 1;
+    transform: scale(1.2) rotate(15deg);
+  }
+  @keyframes parpadeoEstrella {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(1.05); }
+  }
+  .estrella-mensaje {
+    position: fixed;
+    bottom: 70px;
+    left: 14px;
+    max-width: 260px;
+    background: linear-gradient(135deg, #fff9e6, #ffe9b8);
+    color: #6d4c00;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    font-style: italic;
+    line-height: 1.5;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    z-index: 51;
+    display: none;
+    animation: aparecer 0.4s ease;
+    border: 2px solid #ffe082;
+  }
+  .estrella-mensaje.visible { display: block; }
+
+  .ventanas-col {
+    display: flex; flex-direction: column;
+    gap: 12px; flex-shrink: 0;
+    width: min(22vw, 220px);
+  }
+  .ventana {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+    border: 2px solid #9fa8da;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .ventana .cabecera {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 14px; cursor: pointer;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700; color: #283593;
+    font-size: min(2vw, 15px);
+    user-select: none;
+  }
+  .ventana .cabecera .icono { font-size: 1.2em; }
+  .ventana .cabecera .flecha {
+    margin-left: auto; transition: transform 0.3s;
+    font-size: 0.8em;
+  }
+  .ventana.abierta .cabecera .flecha { transform: rotate(180deg); }
+
+  .ventana .contenido {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 14px;
+    font-size: min(1.7vw, 13px);
+    color: #2c3550;
+  }
+  .ventana.abierta .contenido {
+    max-height: 700px;
+    padding: 0 14px 14px;
+  }
+
+  /* ===== FOTO arriba de la lista de canciones ===== */
+  .foto-canciones {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 14px rgba(40, 53, 147, 0.25);
+    display: block;
+  }
+
+  .cancion {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+    padding: 8px 10px; margin-bottom: 6px;
+    background: #e8eaf6; border-radius: 10px;
+    color: #283593; font-weight: 600;
+    transition: background 0.2s;
+    font-size: 0.95em;
+  }
+  .cancion:hover, .cancion:active { background: #c5cae9; }
+  .cancion .play {
+    display: inline-block;
+    font-size: 0.9em;
+    color: #ec407a;
+    animation: pulsoPlay 1.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulsoPlay {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.25); opacity: 1; }
+  }
+  .cancion .texto { flex: 1; }
+  .cancion small { display: block; color: #5c6bc0; font-weight: 400; font-size: 0.85em; }
+
+  .disco-area {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+  }
+  .disco {
+    width: min(14vw, 130px); height: min(14vw, 130px);
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #283593 0%, #1a237e 70%, #000 100%);
+    background-size: cover; background-position: center;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    animation: girar 8s linear infinite;
+    animation-play-state: paused;
+  }
+  .disco.girando { animation-play-state: running; }
+  .disco::after {
+    content: ''; position: absolute;
+    top: 50%; left: 50%;
+    width: 18%; height: 18%;
+    transform: translate(-50%, -50%);
+    background: #fdfaf3; border-radius: 50%;
+    box-shadow: inset 0 0 0 4px #9fa8da;
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  .btn-musica {
+    padding: 8px 16px; border: none;
+    background: #3f51b5; color: #fff;
+    border-radius: 999px; cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600; font-size: 0.9em;
+    box-shadow: 0 4px 12px rgba(63, 81, 181, 0.5);
+  }
+  .btn-musica:active { transform: scale(0.95); }
+
+  #historieta-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(26, 35, 126, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  #historieta-overlay.activo { display: flex; }
+
+  #historieta-panel {
+    background: #fdfaf3;
+    border-radius: 20px;
+    padding: min(5vw, 30px);
+    width: min(92vw, 700px);
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: aparecer 0.5s ease;
+  }
+  #historieta-panel h2 {
+    font-family: 'Baloo 2', sans-serif;
+    color: #283593; text-align: center;
+    margin-bottom: 18px; font-size: min(6vw, 30px);
+  }
+  #historieta-panel .paneles {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+    #historieta-panel .paneles img {
+    width: 100%;
+    max-width: 600px;         /* que no se estire de más */
+    height: auto;             /* respeta la proporción del dibujo */
+    display: block;
+    margin: 0 auto;           /* centrada */
+    border-radius: 12px;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 18px rgba(40, 53, 147, 0.25);
+  }
+  #cerrar-historieta {
+    position: absolute; top: 12px; right: 16px;
+    background: #3f51b5; color: #fff;
+    border: none; border-radius: 50%;
+    width: 36px; height: 36px;
+    font-size: 20px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(63, 81, 181, 0.5);
+  }
+
+  .corazon {
+    position: fixed; pointer-events: none;
+    animation: subir 4s linear forwards;
+    z-index: 9999; color: #ff8fbf;
+    line-height: 1;
+    font-family: 'Quicksand', sans-serif;
+    text-shadow: 0 0 6px rgba(255, 143, 191, 0.4);
+  }
+  @keyframes subir {
+    to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+
+  .destello {
+    position: fixed;
+    pointer-events: none;
+    animation: subirDestello 3.5s linear forwards;
+    z-index: 9999;
+    line-height: 1;
+    font-family: 'Quicksand', sans-serif;
+    text-shadow: 0 0 8px rgba(255, 235, 150, 0.7);
+  }
+  @keyframes subirDestello {
+    0%   { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+    15%  { opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.1) rotate(220deg); opacity: 0; }
+  }
+
+  @media (max-width: 900px) {
+    #escena {
+      flex-direction: column;
+      height: auto;
+      max-height: 94vh;
+      padding: 10px;
+    }
+    .ventanas-col {
+      flex-direction: row;
+      width: 100%;
+      justify-content: center;
+      order: 2;
+      flex-wrap: wrap;
+    }
+    .ventana {
+      flex: 1 1 30%;
+      max-width: 160px;
+    }
+    .ventana .cabecera { font-size: 12px; padding: 8px 10px; }
+    .ventana.abierta .contenido { max-height: 300px; }
+    .foto-canciones { aspect-ratio: 16 / 9; margin-bottom: 8px; }
+    #carta-wrapper {
+      order: 1;
+      width: 100%;
+    }
+    .sticker.ado-izq { width: 65px; left: -20px; top: 105px; }
+    .sticker.ado-der { width: 65px; right: -20px; top: 105px; }
+    .sticker.lazo { width: 60px; top: 105px; }
+    .sticker.estrellitas { width: 50px; bottom: 10px; right: -12px; }
+    .sticker.flores { width: 60px; bottom: 10px; left: -12px; }
+    .ado-mini { width: 38px; bottom: 10px; right: 10px; }
+    .estrella-mini { width: 38px; bottom: 10px; left: 10px; font-size: 32px; }
+    .estrella-mensaje { bottom: 58px; left: 10px; max-width: 220px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="particulas" aria-hidden="true"></div>
+
+  <div class="deco-lateral izq" aria-hidden="true">
+    <span style="top:8%;  left:20%; font-size:28px;">♡</span>
+    <span class="rosa" style="top:22%; left:55%; font-size:20px;">✧</span>
+    <span style="top:38%; left:30%; font-size:32px;">♡</span>
+    <span class="rosa" style="top:55%; left:60%; font-size:24px;">✦</span>
+    <span style="top:70%; left:25%; font-size:22px;">♡</span>
+    <span class="rosa" style="top:85%; left:50%; font-size:30px;">✧</span>
+  </div>
+  <div class="deco-lateral der" aria-hidden="true">
+    <span class="rosa" style="top:12%; left:40%; font-size:26px;">♡</span>
+    <span style="top:28%; left:20%; font-size:22px;">✦</span>
+    <span class="rosa" style="top:44%; left:50%; font-size:34px;">♡</span>
+    <span style="top:60%; left:30%; font-size:20px;">✧</span>
+    <span class="rosa" style="top:75%; left:55%; font-size:28px;">♡</span>
+    <span style="top:88%; left:25%; font-size:22px;">✦</span>
+  </div>
+
+  <div id="sobre-container" onclick="abrirCarta()">
+    <p class="mensaje-magico">✿ Me to Her ✿</p>
+    <div class="sobre">
+      <div class="solapa"></div>
+      <div class="sello">♥</div>
+    </div>
+    <p class="texto-toca">Psst, presiona ahí, amor!!</p>
+  </div>
+
+  <div id="escena">
+
+    <div class="ventanas-col">
+      <div class="ventana" data-id="canciones">
+        <div class="cabecera">
+          <span class="icono">🎵</span> Canciones para ti<span class="flecha">▾</span>
+        </div>
+        <div class="contenido">
+          <!-- FOTO arriba de la lista -->
+          <img src="fotos/foto-canciones.jpeg" class="foto-canciones" alt="Para ti 💙">
+
+          <a class="cancion" href="https://youtu.be/l5Qq5XmEB6A?si=MmWd9aeHcZD50ha1" target="_blank">
+            <span class="play">▶</span>
+            <span class="texto">Canción 1 <small>Pienso en nosotras SIEMPRE cuando escucho esta canción♡&gt;&lt;</small></span>
+          </a>
+          <a class="cancion" href="https://youtu.be/HqwafKhGzbw?si=yUnAjueUQa4DufbJ" target="_blank">
+            <span class="play">▶</span>
+            <span class="texto">Canción 2 <small>ASI SUENAN MIS SENTIMIENTOS POR TI!! ESCUCHALA BIEN! ⸜(｡˃ᵕ˂)⸝♡</small></span>
+          </a>
+          <a class="cancion" href="https://youtu.be/pSQ5khT5j5o?si=S2XaIhQzHM56wb6R" target="_blank">
+            <span class="play">▶</span>
+            <span class="texto">Canción 3 <small>Por las veces que la has mencionado, la asocio totalmente a ti~ Mia, mia!!</small></span>
+          </a>
+          <a class="cancion" href="https://www.youtube.com/watch?v=axVN4XaXfhU&list=RDaxVN4XaXfhU&start_radio=1" target="_blank">
+            <span class="play">▶</span>
+            <span class="texto">Canción 4 <small>Te dedico el coro ;3 Menos las partes de dejarme sola, tu no haces eso~</small></span>
+          </a>
+          <a class="cancion" href="https://www.youtube.com/watch?v=nyuo9-OjNNg&list=RDsDMxQF18yvA&index=10" target="_blank">
+            <span class="play">▶</span>
+            <span class="texto">Canción 5 <small>Quiero dedicarte esta canción también! Es una joya, como tú!</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div id="carta-wrapper">
+
+      <div class="sticker ado ado-izq"><img src="stickers/ado2.png" alt="Ado"></div>
+      <div class="sticker ado ado-der"><img src="stickers/ado.png" alt="Ado"></div>
+      <div class="sticker lazo"><img src="stickers/lazo.png" alt=""></div>
+      <div class="sticker estrellitas"><img src="stickers/estrellitas.png" alt=""></div>
+      <div class="sticker flores"><img src="stickers/flores.png" alt=""></div>
+
+      <div class="banner">
+        <img src="fotosbanner.png" alt="Banner">
+      </div>
+
+      <div id="carta">
+        <h1>⋆𐙚 ̊.FELIZ CUMPLE, AMOR!!⋆𐙚 ̊.</h1>
+        <p class="subtitulo">Mi querida Maite...</p>
+        <p>
+          El día de hoy, es uno que considero muy especial y maravilloso, por que un dia como este permitió que llegues tú a este mundo, cariño. Si bien, soy consciente no he estado ahí por un increible tiempo para poder decir que haya visto cada momento y esfuerzo o que pueda decir mucho de como has sido durante estos años, tú me has contado un poco, de lo cuidadosa que has sido con quienes aprecias durante el tiempo, de como la has pasado con la gente que te rodea, sobre  como te has sentido tu misma, como has manejado tus conflictos asi como tambien se han visto tus buenos momentos... Son cosas que yo, veo que son considerables a resaltarse!! Año tras año, este día es completo merecedor de la más bonita celebración a la vida de una mujer hermosa, atenta, considerada, que pone enfrente a los demás antes que ella misma, que hace lo que tenga en sus posibilidades para ayudar y demostrar de su aprecio genuino el cual es increiblemente grande, y de tan pero tan suave y calido corazón. De una mujer que me ha demostrado nada más que puro amor en su concepto más genuino y verdadero en este corto tiempo y cada día junto a cada minuto, cada segundo, ha logrado hacerme la mujer mas feliz del mundo así nada más solo estando ahí.
+        </p>
+        <p>
+          Este es un día que anhelo poder celebrar junto a tí con mi compañía y mis pequeños detallitos, asi sea que no estemos cercanas para darte más cosas de las cuales yo estaría encantada. Elegí este formato por que queria hacerlo un poco más especial... Espero y sea de tu agrado!
+          Quería regalarte algo hecho con tiempo, con ganas y con mucho cariño:
+          esta cartita será una a la cual tu podras acceder cuantas veces quieras, solo con un link.
+        </p>
+
+        <div class="galeria">
+          <div class="foto-album"><img src="fotos/foto1.jpe" alt="-.-"></div>
+          <div class="foto-album"><img src="fotos/foto2.png" alt="!!"></div>
+          <div class="foto-album"><img src="fotos/foto3.jpe" alt="<3"></div>
+        </div>
+
+        <p>
+          Gracias por todo tu cariño siempre presente a cada segundo, por cada risa juntas, por cada momento compartido solo por que sí asi ni sepamos que hacer, por estar en los días buenos asi como los dias malos. Ojalá y esta nueva etapa en tu vida te traiga todo lo que tu desees y te permita avanzar mucho más, que ya estas por el mejor camino y todo lo que hagas, se va a ver reflejado a su indicado momento!! Momento el cual siempre quiero que sepas que mi intención es estar ahi para resaltarlo. Y que, obvio, este año más en tu vida también te tenga guardada la posibilidad de vernos ^^
+        </p>
+        <p class="firma">Con todo mi más mega super hiper gigante pro amor por ti, y siempre tuya, Ashley. ♡</p>
+
+        <button class="btn-amor" onclick="tocarAmor()">Toca aquí por cuanto me amas, vamosss!</button>
+        <div class="mensaje-secreto" id="mensajeSecreto">
+          Te amo tan locamente, que hacer esta página aún se queda corto a lo mucho...<br>
+          Aún así, aquí la tienes! Eres mi persona favorita, mi cuchurrumi, la six de mi seven, mi Maicito.
+        </div>
+      </div>
+    </div>
+
+    <div class="ventanas-col">
+      <div class="ventana" data-id="disco">
+        <div class="cabecera">
+          <span class="icono">✨</span> Música mientras lees &lt;3 <span class="flecha">▾</span>
+        </div>
+        <div class="contenido">
+          <div class="disco-area">
+            <div class="disco" id="disco"></div>
+            <button class="btn-musica" id="btnMusica" onclick="toggleMusica()">▶︎ Reproducir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ventana" data-id="historieta">
+        <div class="cabecera" onclick="abrirHistorieta()">
+          <span class="icono">💌</span> Algo más! Mira! <span class="flecha">▾</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <img src="stickers/ado-mini.png" alt="Ado mini" class="ado-mini" onclick="adoEasterEgg()">
+  <div class="ado-mensaje" id="adoMensaje">
+    ✿ Felicidades, encontraste otra mini Ado! <br> ...Te dije ya que te amo? Lo repito, TE AMO. ✿
+  </div>
+
+  <div class="estrella-mini" onclick="estrellaEasterEgg()">⭐</div>
+  <div class="estrella-mensaje" id="estrellaMensaje">
+    Siempre pedía como deseo, que alguien me ame de verdad, por quien soy, que me entienda, una novia hermosa a la cual querer mucho...<br><br>
+    Pues mira, ahora la tengo, gracias a que existes tú （>∇<''）
+  </div>
+
+  <audio id="audioFondo" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="historieta-overlay">
+    <div id="historieta-panel">
+      <button id="cerrar-historieta" onclick="cerrarHistorieta()">✕</button>
+      <h2>✿ Mitsuaya: pero con nosotras!! ✿</h2>
+           <div class="paneles">
+        <img src="fotos/historieta/dibujo.png" alt="Nuestro dibujito">
+      </div>
+    </div>
+  </div>
+
+<script>
+  (function crearParticulas() {
+    const cont = document.getElementById('particulas');
+    const simbolos = ['✦', '✧', '·', '⋆', '♡'];
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement('span');
+      p.className = 'punto';
+      p.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = (100 + Math.random() * 30) + 'vh';
+      p.style.fontSize = (8 + Math.random() * 14) + 'px';
+      p.style.animationDuration = (12 + Math.random() * 18) + 's';
+      p.style.animationDelay = (-Math.random() * 20) + 's';
+      p.style.color = Math.random() > 0.5
+        ? 'rgba(255,255,255,0.55)'
+        : 'rgba(248,165,194,0.55)';
+      cont.appendChild(p);
+    }
+  })();
+
+  function abrirCarta() {
+    document.getElementById('sobre-container').style.display = 'none';
+    document.getElementById('escena').style.display = 'flex';
+    lluviaCorazones();
+  }
+
+  document.querySelectorAll('.ventana').forEach(v => {
+    const cab = v.querySelector('.cabecera');
+    if (!cab || !v.querySelector('.contenido')) return;
+    cab.addEventListener('click', () => v.classList.toggle('abierta'));
+  });
+
+  const discoEl = document.getElementById('disco');
+  discoEl.style.backgroundImage = "url('disco.png')";
+
+  const audio = document.getElementById('audioFondo');
+  let musicaOn = false;
+  function toggleMusica() {
+    const btn = document.getElementById('btnMusica');
+    if (!musicaOn) {
+      audio.play().then(() => {
+        musicaOn = true;
+        discoEl.classList.add('girando');
+        btn.textContent = '⏸ Pausar';
+      }).catch(() => { btn.textContent = '⚠︎ Sin audio'; });
+    } else {
+      audio.pause();
+      musicaOn = false;
+      discoEl.classList.remove('girando');
+      btn.textContent = '▶︎ Reproducir';
+    }
+  }
+
+  function abrirHistorieta() {
+    document.getElementById('historieta-overlay').classList.add('activo');
+  }
+  function cerrarHistorieta() {
+    document.getElementById('historieta-overlay').classList.remove('activo');
+  }
+
+  let toquesAmor = 0;
+  function tocarAmor() {
+    toquesAmor++;
+    const btn = document.querySelector('.btn-amor');
+    const msj = document.getElementById('mensajeSecreto');
+    lluviaCorazones();
+    if (toquesAmor === 1) btn.textContent = 'Puedes hacer más que eso! Rapidoooo!';
+    if (toquesAmor === 3) btn.textContent = 'Más y más, tu puedes!(੭˃ᴗ˂)੭';
+    if (toquesAmor >= 5) {
+      btn.textContent = 'TEAMODORO TANTOOO, MWAH!💗💗💗';
+      msj.classList.add('visible');
+    }
+  }
+
+  function adoEasterEgg() {
+    const msj = document.getElementById('adoMensaje');
+    msj.classList.add('visible');
+    setTimeout(() => msj.classList.remove('visible'), 6000);
+  }
+
+  function estrellaEasterEgg() {
+    const msj = document.getElementById('estrellaMensaje');
+    msj.classList.add('visible');
+    lluviaDestellos();
+    setTimeout(() => msj.classList.remove('visible'), 8000);
+  }
+
+  function lluviaCorazones() {
+    for (let i = 0; i < 25; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'corazon';
+        c.textContent = '♡';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '100vh';
+        c.style.fontSize = (26 + Math.random() * 24) + 'px';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }, i * 120);
+    }
+  }
+
+  function lluviaDestellos() {
+    const simbolos = ['✨', '✦', '✧', '⋆', '⭐'];
+    const colores = ['#fff6c9', '#ffe082', '#b3e5fc', '#ffffff', '#ffd54f'];
+    for (let i = 0; i < 25; i++) {
+      setTimeout(() => {
+        const d = document.createElement('div');
+        d.className = 'destello';
+        d.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        d.style.left = Math.random() * 100 + 'vw';
+        d.style.top = '100vh';
+        d.style.fontSize = (18 + Math.random() * 22) + 'px';
+        d.style.color = colores[Math.floor(Math.random() * colores.length)];
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 3500);
+      }, i * 100);
+    }
+  }
+</script>
+</body>
+</html>
